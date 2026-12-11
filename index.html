@@ -148,6 +148,12 @@
 
       <div class="banner" id="formBanner" hidden></div>
 
+      <p class="hint" style="margin:0 0 .8rem; font-size:.88rem">
+        <strong>Hinweis:</strong> Nach dem Klick auf „Meldung senden“ wird der Text der Müllmeldung
+        für Sie fertig vorbereitet und in Ihrer Mail-App geöffnet. Das Abschicken übernehmen Sie
+        dann selbst in Ihrer Mail-App.
+      </p>
+
       <button type="submit" class="primary" id="sendBtn">Meldung senden</button>
 
       <p class="privacy">
@@ -161,13 +167,15 @@
       <div class="card">
         <div class="checkmark">
           <div class="ring">✓</div>
-          <h2 style="margin-bottom:.3rem">Sendebestätigung</h2>
-          <p class="hint" style="margin-top:0">
-            Ihre Meldung wurde in Ihrer Mail-App vorbereitet. Bitte senden Sie die dort geöffnete
-            Mail an <strong>info@schwelmcleanup.de</strong> abschließend ab. Hier der Inhalt Ihrer Meldung:
-          </p>
+          <h2 style="margin-bottom:.3rem">Vielen Dank für’s Hinsehen, Ihre Müllmeldung ist vorbereitet!</h2>
         </div>
+        <p style="margin:.8rem 0 .4rem">Wir haben folgenden Text für Sie vorbereitet:</p>
         <blockquote class="mail" id="mailQuote"></blockquote>
+        <p style="margin:.4rem 0 1rem">
+          Inzwischen dürfte sich Ihre Mail-App geöffnet haben. Dort können Sie Ihre Müllmeldung noch
+          einmal durchlesen und bei Bedarf ein Foto von dem Müllfund anhängen. Wenn alles passt,
+          einfach absenden und fertig!
+        </p>
         <button type="button" class="primary" id="backBtn">Weitere Meldung erfassen</button>
       </div>
     </div>

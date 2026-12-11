@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Müllmeldung Schwelm</title>
+  <meta name="description" content="Illegal entsorgten Müll im Stadtgebiet Schwelm (58332) melden.">
+  <meta name="theme-color" content="#2e7d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Müllmeldung">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --green: #2e7d32;
+      --green-dark: #1b5e20;
+      --green-light: #e8f5e9;
+      --text: #263238;
+      --muted: #607d8b;
+      --border: #cfd8dc;
+      --error: #c62828;
+      --bg: #f4f6f4;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    header { display: flex; align-items: center; gap: .6rem; padding: .4rem 0 1rem; }
+    header img { width: 40px; height: 40px; border-radius: 9px; }
+    header h1 { font-size: 1.15rem; margin: 0; color: var(--green-dark); }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    h2 { font-size: 1rem; margin: 0 0 .8rem; color: var(--green-dark); }
+    label.field-label { display: block; font-weight: 600; margin: 1rem 0 .35rem; font-size: .95rem; }
+    .check {
+      display: flex; align-items: flex-start; gap: .6rem;
+      padding: .6rem .7rem; margin: .35rem 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; background: #fff;
+    }
+    .check:has(input:checked) { background: var(--green-light); border-color: var(--green); }
+    .check input { width: 1.2rem; height: 1.2rem; margin-top: .1rem; accent-color: var(--green); flex: none; }
+    textarea, input[type="text"], input[type="email"] {
+      width: 100%; font: inherit; color: inherit;
+      padding: .6rem .7rem; border: 1px solid var(--border); border-radius: 10px;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 6.5rem; }
+    textarea:focus, input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+    .hint { font-size: .82rem; color: var(--muted); margin: .3rem 0 0; }
+    .counter { font-size: .8rem; color: var(--muted); text-align: right; margin-top: .25rem; }
+    .counter.limit { color: var(--error); font-weight: 600; }
+    .warn { color: var(--error); font-size: .85rem; margin: .3rem 0 0; }
+    input.invalid { border-color: var(--error); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 1.4rem 0; }
+    .banner {
+      background: #fdecea; color: var(--error);
+      border: 1px solid #ef9a9a; border-radius: 10px;
+      padding: .7rem .9rem; margin-bottom: 1rem; font-size: .9rem;
+    }
+    .banner[hidden] { display: none; }
+    button.primary {
+      width: 100%; font: inherit; font-weight: 600; color: #fff;
+      background: var(--green); border: 0; border-radius: 12px;
+      padding: .85rem 1rem; cursor: pointer;
+    }
+    button.primary:active { background: var(--green-dark); }
+    button.primary:disabled { background: #9e9e9e; cursor: default; }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.5rem; }
+    #confirm[hidden] { display: none; }
+    blockquote.mail {
+      white-space: pre-wrap; background: var(--green-light);
+      border-left: 4px solid var(--green); border-radius: 8px;
+      padding: .9rem 1rem; margin: 1rem 0; font-size: .9rem;
+    }
+    .checkmark { text-align: center; }
+    .checkmark .ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--green-light); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: .3rem auto 1rem; font-weight: 700;
+    }
+    .privacy { font-size: .8rem; color: var(--muted); margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="icons/icon-192.png" alt="">
+      <h1>Müllmeldung Schwelm</h1>
+    </header>
+
+    <form id="reportForm" novalidate>
+      <div class="card">
+        <h2>Müllmeldung im Stadtgebiet Schwelm, PLZ 58332</h2>
+
+        <label class="field-label">Art des Mülls:</label>
+        <div id="wasteChecks">
+          <label class="check"><input type="checkbox" name="waste" value="gemischte Müllansammlung"> gemischte Müllansammlung</label>
+          <label class="check"><input type="checkbox" name="waste" value="Sperrmüll"> Sperrmüll</label>
+          <label class="check"><input type="checkbox" name="waste" value="Sondermüll (z.B. Chemikalien, Gasflasche, Styropor, Farbreste)"> Sondermüll (z.&nbsp;B. Chemikalien, Gasflasche, Styropor, Farbreste)</label>
+          <label class="check"><input type="checkbox" name="waste" value="Elektromüll"> Elektromüll</label>
+          <label class="check"><input type="checkbox" name="waste" value="Sonstiges"> Sonstiges</label>
+        </div>
+        <p class="hint">Mehrfachauswahl ist möglich – bitte aktivieren Sie mindestens eine Art.</p>
+        <p class="warn" id="wasteWarn" hidden>Bitte aktivieren Sie mindestens eine Art des Mülls.</p>
+
+        <label class="field-label" for="details">Details zur Art des Müllfundes</label>
+        <textarea id="details" name="details" rows="4" maxlength="500"
+          placeholder="z. B. Menge, Zustand, besondere Gefahren …"></textarea>
+        <div class="counter" id="detailsCounter">0 / 500 Zeichen</div>
+
+        <label class="field-label" for="location">Fundort (Adresse oder Beschreibung)</label>
+        <input type="text" id="location" name="location" maxlength="200"
+          placeholder="z. B. Straße und Hausnummer oder Beschreibung">
+        <div class="counter" id="locationCounter">0 / 200 Zeichen</div>
+      </div>
+
+      <hr>
+
+      <div class="card">
+        <h2>Wer meldet?</h2>
+        <label class="field-label" for="name">Meldende Person (Vorname + Nachname):</label>
+        <input type="text" id="name" name="name" autocomplete="name"
+          placeholder="Vorname Nachname">
+        <p class="warn" id="nameWarn" hidden>Bitte geben Sie Vor- und Nachname an.</p>
+
+        <label class="field-label" for="email">Mailadresse der meldenden Person:</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+          placeholder="name@beispiel.de" aria-describedby="emailHint">
+        <p class="hint" id="emailHint">Ihre Mailadresse wird für Rückfragen der zuständigen Stelle verwendet.</p>
+        <p class="warn" id="emailWarn" hidden>Bitte geben Sie eine gültige Mailadresse ein.</p>
+      </div>
+
+      <div class="banner" id="formBanner" hidden></div>
+
+      <button type="submit" class="primary" id="sendBtn">Meldung senden</button>
+
+      <p class="privacy">
+        Datenschutz: Diese App speichert und überträgt keine Daten an einen Server und setzt keine Cookies.
+        Ihre Angaben werden nur lokal in diesem Formular zusammengesetzt und ausschließlich über Ihre eigene
+        Mail-App an die Meldeadresse versendet.
+      </p>
+    </form>
+
+    <div id="confirm" hidden>
+      <div class="card">
+        <div class="checkmark">
+          <div class="ring">✓</div>
+          <h2 style="margin-bottom:.3rem">Sendebestätigung</h2>
+          <p class="hint" style="margin-top:0">
+            Ihre Meldung wurde in Ihrer Mail-App vorbereitet. Bitte senden Sie die dort geöffnete
+            Mail an <strong>info@schwelmcleanup.de</strong> abschließend ab. Hier der Inhalt Ihrer Meldung:
+          </p>
+        </div>
+        <blockquote class="mail" id="mailQuote"></blockquote>
+        <button type="button" class="primary" id="backBtn">Weitere Meldung erfassen</button>
+      </div>
+    </div>
+
+    <footer>Meldungen im Stadtgebiet Schwelm, PLZ 58332</footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TO = "info@schwelmcleanup.de";
+      var SUBJECT = "Meldung: illegal entsorgter Müll";
+      var form = document.getElementById("reportForm");
+      var confirmView = document.getElementById("confirm");
+      var mailQuote = document.getElementById("mailQuote");
+      var banner = document.getElementById("formBanner");
+      var emailInput = document.getElementById("email");
+      var emailWarn = document.getElementById("emailWarn");
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function counter(inputId, counterId, max) {
+        var input = document.getElementById(inputId);
+        var out = document.getElementById(counterId);
+        function update() {
+          var n = input.value.length;
+          out.textContent = n + " / " + max + " Zeichen";
+          out.classList.toggle("limit", n >= max);
+          if (n >= max) { out.textContent += " – Limit erreicht"; }
+        }
+        input.addEventListener("input", update);
+        update();
+      }
+      counter("details", "detailsCounter", 500);
+      counter("location", "locationCounter", 200);
+
+      emailInput.addEventListener("input", function () {
+        var v = emailInput.value.trim();
+        var ok = v === "" || emailRegex.test(v);
+        emailInput.classList.toggle("invalid", v !== "" && !ok);
+        emailWarn.hidden = ok;
+      });
+
+      function showBanner(msg) {
+        banner.textContent = msg;
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function buildBody() {
+        var picked = Array.prototype.map.call(
+          document.querySelectorAll('input[name="waste"]:checked'),
+          function (c) { return c.value; }
+        );
+        var lines = [];
+        lines.push("Sehr geehrte Damen und Herren,");
+        lines.push("");
+        lines.push("hiermit möchte ich illegal entsorgten Müll melden:");
+        lines.push("");
+        lines.push("Art des Mülls:");
+        picked.forEach(function (p) { lines.push("- " + p); });
+        lines.push("");
+        lines.push("Details zur Art des Müllfundes:");
+        lines.push(document.getElementById("details").value.trim() || "- (keine Angaben)");
+        lines.push("");
+        lines.push("Fundort (Adresse oder Beschreibung):");
+        lines.push(document.getElementById("location").value.trim());
+        lines.push("");
+        lines.push("Meldende Person:");
+        lines.push(document.getElementById("name").value.trim());
+        lines.push(document.getElementById("email").value.trim());
+        lines.push("");
+        lines.push("Mit freundlichen Grüßen,");
+        lines.push("");
+        lines.push(document.getElementById("name").value.trim());
+        return lines.join("\r\n");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        banner.hidden = true;
+
+        var picked = document.querySelectorAll('input[name="waste"]:checked');
+        var missing = [];
+        var first = null;
+
+        if (picked.length === 0) {
+          document.getElementById("wasteWarn").hidden = false;
+          missing.push("mindestens eine Art des Mülls");
+          if (!first) first = document.getElementById("wasteChecks");
+        } else {
+          document.getElementById("wasteWarn").hidden = true;
+        }
+
+        var location = document.getElementById("location");
+        var name = document.getElementById("name");
+        var details = document.getElementById("details");
+
+        if (location.value.trim() === "") { missing.push("Fundort"); if (!first) first = location; }
+        if (name.value.trim() === "") {
+          document.getElementById("nameWarn").hidden = false;
+          missing.push("Name der meldenden Person");
+          if (!first) first = name;
+        } else { document.getElementById("nameWarn").hidden = true; }
+
+        var email = emailInput.value.trim();
+        if (!emailRegex.test(email)) {
+          emailWarn.hidden = false;
+          emailInput.classList.add("invalid");
+          missing.push("gültige Mailadresse");
+          if (!first) first = emailInput;
+        }
+
+        if (missing.length > 0) {
+          showBanner("Bitte ergänzen Sie folgende Pflichtangabe(n): " + missing.join(", ") + ".");
+          if (first) first.focus();
+          return;
+        }
+
+        var body = buildBody();
+        mailQuote.textContent = "Betreff: " + SUBJECT + "\r\n\r\n" + body;
+        var mailto = "mailto:" + TO + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(body);
+        window.location.href = mailto;
+        setTimeout(function () {
+          form.hidden = true;
+          confirmView.hidden = false;
+          window.scrollTo(0, 0);
+        }, 400);
+      });
+
+      document.getElementById("backBtn").addEventListener("click", function () {
+        form.reset();
+        form.hidden = false;
+        confirmView.hidden = true;
+        document.getElementById("wasteWarn").hidden = true;
+        document.getElementById("nameWarn").hidden = true;
+        emailWarn.hidden = true;
+        emailInput.classList.remove("invalid");
+        banner.hidden = true;
+        document.getElementById("detailsCounter").textContent = "0 / 500 Zeichen";
+        document.getElementById("locationCounter").textContent = "0 / 200 Zeichen";
+        document.getElementById("detailsCounter").classList.remove("limit");
+        document.getElementById("locationCounter").classList.remove("limit");
+        window.scrollTo(0, 0);
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>
